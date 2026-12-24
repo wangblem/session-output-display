@@ -1,0 +1,62 @@
+{
+  "name": "session-output-display",
+  "version": "0.1.0",
+  "description": "A small DeepSeek Harness plugin that lists a session's tracked output files in a bottom-right tray.",
+  "license": "MIT",
+  "author": "wangblem",
+  "homepage": "https://github.com/wangblem/session-output-display#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangblem/session-output-display.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wangblem/session-output-display/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "session-output-display",
+    "deliverables",
+    "sidebar"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "assets",
+    "preview.png",
+    "screenshots.json",
+    "scripts"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  }
+}
